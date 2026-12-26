@@ -12,6 +12,14 @@
 
 /* import theme modules */
 @import url('https://refact0r.github.io/system24/build/system24.css');
+/* Targets only the innermost username span to prevent double brackets */
+ol[class*="scrollerInner_"] span[class*="username_"]:not(:has(span[class*="username_"]))::before {
+  content: "<";
+}
+
+ol[class*="scrollerInner_"] span[class*="username_"]:not(:has(span[class*="username_"]))::after {
+  content: ">";
+}
 
 body {
     /* font, change to '' for default discord font */
